@@ -11,7 +11,7 @@ My shift from India to UK has been very smooth except for the ventilation, and b
 ## How it works
 Whiff waits quietly. When it knows someone is in the bathroom and the air suddenly smells, it switches on a fan that pulls the smelly air through a carbon filter, which traps the smell. When the air is back to normal, it switches off.
 
-![System diagram](docs/diagrams/system.png)
+![System diagram](docs/diagrams/system.jpeg)
 
 ## Hardware
 | Part | Purpose | Source |
