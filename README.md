@@ -1,7 +1,5 @@
-# [Project name]
+# WHIFF - bathroom smell & CO2 monitoring system
 
-<!-- SKELETON ONLY. Replace every [prompt] with your own words, then delete these comments.
-     This README is assessed documentation (CASA0016), so the writing must be yours. -->
 
 ![Hero photo of the finished device](docs/images/hero.jpg)
 
