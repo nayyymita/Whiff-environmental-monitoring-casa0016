@@ -2,7 +2,7 @@
 
 *Work in progress – CASA0016, UCL. Final version due January 2027.*
 
-![Hero photo of the finished device](docs/images/hero.jpg)
+> Archived: the original README of concept v1 (7 December 2026). It does not describe the final Whiff.
 
 A small device for the bathroom countertop that notices when someone is in the room and the air starts to smell, then pulls the air through a carbon filter to trap the smell.
 
@@ -12,7 +12,7 @@ My shift from India to UK has been very smooth except for the ventilation, and b
 ## How it works
 Whiff waits quietly. When it knows someone is in the bathroom and the air suddenly smells, it switches on a fan that pulls the smelly air through a carbon filter, which traps the smell. When the air is back to normal, it switches off.
 
-![System diagram](docs/diagrams/system.jpeg)
+![System diagram](system_v1.jpeg)
 
 Whiff uses CO₂ only to tell that someone is in the room. It does not remove CO₂ or moisture, and it is not a replacement for an extractor fan.
 
@@ -41,7 +41,7 @@ Whiff uses CO₂ only to tell that someone is in the room. It does not remove CO
 | PIR OUT (optional) | D8 | PIR powered from 5 V |
 | All grounds | GND | Common ground |
 
-![Schematic](docs/diagrams/schematic.png)
+![Schematic](schematic_v1.png)
 
 ## Enclosure
 Whiff is a freestanding two-part column, about 100 × 170 × 55 mm, designed for a bathroom counter:
@@ -117,7 +117,7 @@ The public dashboard shows air readings and filter life only, not whether someon
 - Needs WiFi. University eduroam isn't supported, so demos use a phone hotspot.
 
 ## AI use
-See [AI-USE.md](AI-USE.md).
+See [AI-USE.md](../../AI-USE.md).
 
 ## References
 - Sensirion (2017) *SGP30 Datasheet*. Available at: https://www.mouser.com/pdfdocs/SGP_30Datasheet.pdf
