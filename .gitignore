@@ -1,4 +1,6 @@
-# Never commit secrets
+# Never commit secrets: Wi-Fi and MQTT passwords live only in these files
+config.h
+**/config.h
 arduino_secrets.h
 **/arduino_secrets.h
 
@@ -6,3 +8,7 @@ arduino_secrets.h
 .DS_Store
 *.tmp
 build/
+__pycache__/
+
+# CAD script output (the finished STLs are in enclosure/stl/)
+enclosure/cad-source/out*/
