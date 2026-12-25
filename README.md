@@ -1,30 +1,12 @@
-# Whiff: a bathroom air purifier that learns your scents
+<p align="center"><img src="docs/images/banner.png" width="100%" alt="Whiff: the bathroom purifier that remembers your scent"></p>
 
-*CASA0016 Making, Designing & Building Connected Sensor Systems, UCL CASA, December 2026.*
+# Whiff: a bathroom air purifier that learns your scents
 
 Whiff runs a fan harder as CO₂ and smells build up, like any smart purifier. But it can also **learn the sprays you like**. Put a token on its seat and spray, and Whiff records how that spray behaves. The next time it sees the same behaviour, it keeps the fan low, so your scent stays in the room.
 
-![Whiff on a table: dot display above, ribbed fan block below, scent tokens beside it](docs/images/hero.jpg)
+<p align="center"><a href="docs/media/spray_test.mp4"><img src="docs/images/video_card.png" width="100%" alt="Watch the demo video"></a></p>
 
-▶ [Watch a 30-second spray test (MP4)](docs/media/spray_test.mp4)
-
-## Contents
-- [Why I built it](#why-i-built-it)
-- [What it does](#what-it-does)
-- [How it works](#how-it-works)
-- [Hardware](#hardware)
-- [Circuit](#circuit)
-- [Enclosure](#enclosure)
-- [Software](#software)
-- [How to rebuild it](#how-to-rebuild-it)
-- [Using Whiff](#using-whiff)
-- [Data over MQTT](#data-over-mqtt)
-- [Results](#results)
-- [Power](#power)
-- [Limitations and next steps](#limitations-and-next-steps)
-- [Design history](#design-history)
-- [AI use](#ai-use)
-- [References](#references)
+**Contents:** [Why I built it](#why-i-built-it) · [What it does](#what-it-does) · [How it works](#how-it-works) · [Hardware](#hardware) · [Circuit](#circuit) · [Enclosure](#enclosure) · [Software](#software) · [How to rebuild it](#how-to-rebuild-it) · [Using Whiff](#using-whiff) · [Data over MQTT](#data-over-mqtt) · [Results](#results) · [Power](#power) · [Limitations and next steps](#limitations-and-next-steps) · [Design history](#design-history) · [AI use](#ai-use) · [References](#references)
 
 | Folder | What it holds |
 |---|---|
@@ -50,12 +32,18 @@ A purifier that only follows its sensors can't tell a bad smell from a perfume y
 - **Measures its own power** with an INA226, including the energy saved while it holds your scent.
 - **Publishes** everything to MQTT every 10 seconds.
 
-![Normal lights (left) and learning a spray (right)](docs/images/lights_normal.jpg) ![Learning: pink bars and the countdown](docs/images/lights_learning.jpg)
+<table>
+<tr>
+<td align="center"><img src="docs/images/lights_normal.jpg" height="280" alt="Normal: yellow = CO₂, orange = smell"><br><sub>Normal: yellow = CO₂, orange = smell</sub></td>
+<td align="center"><img src="docs/images/lights_learning.jpg" height="280" alt="Learning: pink bars and a countdown"><br><sub>Learning: pink bars and a countdown</sub></td>
+<td align="center"><img src="docs/images/tokens.jpg" height="280" alt="The two scent tokens: acrylic cubes, magnet in the foot"><br><sub>The two scent tokens: acrylic cubes, magnet in the foot</sub></td>
+</tr>
+</table>
 
 ## How it works
-![Whiff device logic flowchart](docs/diagrams/whiff_flowchart.png)
+<p align="center"><img src="docs/images/system_card.png" width="100%" alt="Sense, decide, act: sensors, the Arduino, and what it controls"></p>
 
-([PDF version](docs/diagrams/whiff_flowchart.pdf))
+<p align="center"><img src="docs/diagrams/whiff_flowchart.png" width="70%" alt="Whiff device logic flowchart"><br><sub>Device logic (<a href="docs/diagrams/whiff_flowchart.pdf">PDF</a>)</sub></p>
 
 - **Baseline.** After a 60 s warm-up, Whiff keeps a slowly moving baseline of the smell index (it follows the room over about 2 minutes).
 - **Smell jump.** A spike starts when the smell index is at least 15 above baseline *and* has risen at least 12 in the last 10 seconds. Slow drifts are ignored.
@@ -91,12 +79,15 @@ distance = |Δrise| / max(4 s, 50% of the saved rise)
 
 <!-- Optional: add a "Source / price" column with links to where you bought each part. -->
 
-![The two scent tokens: laser-cut acrylic cubes with a magnet in the foot](docs/images/tokens.jpg)
-
 ## Circuit
-![Whiff circuit schematic](docs/diagrams/whiff_schematic.png)
+<p align="center"><img src="docs/diagrams/whiff_schematic.png" width="100%" alt="Whiff circuit schematic"><br><sub>Circuit schematic (<a href="docs/diagrams/whiff_schematic.pdf">PDF</a>)</sub></p>
 
-([PDF version](docs/diagrams/whiff_schematic.pdf) · [breadboard wiring diagram](docs/diagrams/whiff_wiring_breadboard.png))
+<details>
+<summary><b>Breadboard wiring diagram</b> (where each wire goes on the real board)</summary>
+<br>
+<img src="docs/diagrams/whiff_wiring_breadboard.png" width="100%" alt="Breadboard wiring diagram">
+<sub>On my board the INA226's OUT− terminal was faulty, so the wire shown going from OUT− to the MOSFET board's − screw went from INPUT− instead.</sub>
+</details>
 
 | MKR WiFi 1010 pin | Connects to | Notes |
 |---|---|---|
@@ -186,15 +177,20 @@ The MAX7219 display needs no library: the sketch drives it directly, with slow s
 4. When the 2 minutes end, Whiff holds the fan low for your scent. If nothing was learned, the Serial Monitor prints "No spray seen" and Whiff goes back to normal.
 5. Teach the same token two or three times: it keeps the average of the last five sprays.
 
-![Spraying near Whiff](docs/images/spraying.jpg)
-
 **Afterwards**, just spray. Whiff pauses the fan for 30 s (the smell page blinks and a `?` appears), then either recognises your scent (pink bars, token icon) or treats the smell as stale air and speeds the fan up.
 
 Learned scents survive a power cut. Type `forget` to clear them. Uploading new firmware also clears them.
 
-![Display: CO₂ page](docs/images/display_co2.jpg) ![Display: smell page](docs/images/display_smell.jpg) ![Display: learning with a countdown](docs/images/display_learning.jpg)
+<table>
+<tr>
+<td align="center"><img src="docs/images/spraying.jpg" height="300" alt="Spraying near Whiff"><br><sub>Spraying near Whiff</sub></td>
+<td align="center"><img src="docs/images/display_co2.jpg" height="300" alt="CO₂ page"><br><sub>CO₂ page</sub></td>
+<td align="center"><img src="docs/images/display_smell.jpg" height="300" alt="Smell page (SM)"><br><sub>Smell page (SM)</sub></td>
+<td align="center"><img src="docs/images/display_learning.jpg" height="300" alt="Learning: icon and countdown"><br><sub>Learning: icon and countdown</sub></td>
+</tr>
+</table>
 
-![What each display page shows](docs/diagrams/whiff_display_pages.png)
+<p align="center"><img src="docs/diagrams/whiff_display_pages.png" width="60%" alt="What each display page shows"></p>
 
 ### Serial commands (115200 baud)
 | Command | What it does |
@@ -264,9 +260,14 @@ I tested Whiff in our dining room and by a first-floor balcony door, in December
 | Balcony door, outside air | CO₂ 600–750 ppm; smell index 60–80 |
 | A friend smoking nearby | CO₂ rose to about 850 ppm; the smell index barely moved (the SGP40 can't see smoke particles) |
 
-![Dining-room test](docs/images/test_dining_room.jpg) ![Recognised: bird token's scent held](docs/images/test_dining_recognised.jpg)
-
-![Balcony test](docs/images/test_balcony.jpg) ![Balcony test, wider view](docs/images/test_balcony_wide.jpg)
+<table>
+<tr>
+<td align="center"><img src="docs/images/test_dining_room.jpg" height="260" alt="Dining room: CO₂"><br><sub>Dining room: CO₂</sub></td>
+<td align="center"><img src="docs/images/test_dining_recognised.jpg" height="260" alt="Dining room: scent recognised"><br><sub>Dining room: scent recognised</sub></td>
+<td align="center"><img src="docs/images/test_balcony.jpg" height="260" alt="Balcony door"><br><sub>Balcony door</sub></td>
+<td align="center"><img src="docs/images/test_balcony_wide.jpg" height="260" alt="Balcony door, wider view"><br><sub>Balcony door, wider view</sub></td>
+</tr>
+</table>
 
 ## Power
 The INA226 measures the whole device on the 12 V side: Arduino, sensors, lights, display and fan. At every start-up, Whiff prints its idle power and the extra power of the fan at full speed. The `power` command prints live readings.
